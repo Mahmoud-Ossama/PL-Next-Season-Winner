@@ -1,126 +1,83 @@
-##Premier League Data Analysis and Prediction Project
-##Overview
-##This project consists of two main components:
+## Premier League Data Analysis and Prediction
 
-Web Scraping & Data Processing: A Jupyter Notebook that scrapes Premier League data from FBref.com and processes it into a structured format
+### Overview
+This project contains two components:
 
-Prediction & Visualization: Python code that analyzes the processed data to predict next season's winner and creates visualizations
+- Web scraping and data processing (Jupyter Notebook)
+- Prediction and visualization (Python/Notebook)
 
-##Web Scraping Notebook (webscraping.ipynb)
-Purpose
-This notebook collects and processes Premier League football statistics from FBref.com for both the 2023-2024 and 2024-2025 seasons.
+---
 
-##Key Steps
-Import Libraries: Uses pandas for data manipulation
+## Web Scraping Notebook (`webscraping/webscraping.ipynb`)
 
-Data Collection:
+### Purpose
+Collect and process Premier League statistics from FBref.com for the 2023–2024 and 2024–2025 seasons.
 
-Scrapes current season standings from FBref
+### Key steps
+- Import libraries (pandas)
+- Data collection via `pandas.read_html` from FBref (standings and squad stats)
+- Data processing:
+	- Select key columns (Rank, Squad, Points, Wins, Draws, Losses, Goal Difference, Goals For, Goals Against, Expected Goals)
+	- Process squad stats (# players, average age, possession %)
+	- Merge standings with squad statistics across seasons
+- Export processed data to CSV: `model/data/premier_league_standings_filtered.csv`
 
-Collects squad statistics for both 2024 and 2025 seasons
+### Output
+A consolidated dataset per team including:
+- Current season performance metrics (Pts, W, D, L, GD, GF, GA, xG)
+- 2024 squad characteristics (# players, age, possession %)
+- 2025 projected squad characteristics
 
-Data Processing:
+---
 
-Filters and selects relevant columns (Rank, Squad, Points, Wins, Draws, Losses, Goal Difference, Goals For, Goals Against, Expected Goals)
+## Prediction & Visualization (`model/pl_next_winner.ipynb`)
 
-Processes squad statistics including number of players, average age, and possession percentage
+### Purpose
+Analyze the processed data to predict the next Premier League winner and produce supporting visuals.
 
-Merges standings data with squad statistics for both seasons
+### Key steps
+- Load processed CSV data
+- Filter for teams with complete 2025 data
+- Compute year-over-year changes in squad characteristics
 
-Data Export:
+### Prediction model
+- Linear Regression using factors such as:
+	- Current Points (Pts)
+	- Goal Difference (GD)
+	- Expected Goals (xG)
+	- 2025 Squad Age
+	- 2025 Possession %
+- Adds stochasticity to reflect prediction uncertainty
 
-Saves the processed data to a CSV file (premier_league_standings_filtered.csv)
+### Visualizations
+- Current vs. predicted points comparison
+- Key metrics for top teams (GD, Possession, xG)
+- Squad age comparison (2024 vs. 2025)
+- Predicted standings for next season
 
-##Output
-Creates a comprehensive dataset with the following columns for each team:
+### Results (example)
+- Identifies Liverpool as the predicted winner (given current data/assumptions)
+- Includes comparisons of top contenders and a full predicted table
 
-Current season performance metrics (Points, Wins, Goals, etc.)
+---
 
-2024 squad characteristics (Number of players, Average age, Possession %)
+## How to Use
+1. Open and run `webscraping/webscraping.ipynb` to scrape and process the latest data.
+2. Open and run `model/pl_next_winner.ipynb` to train the model and generate predictions/plots.
+3. Review the visualizations and tables for insights.
 
-2025 projected squad characteristics
+## Dependencies
+- pandas
+- numpy
+- matplotlib
+- seaborn
+- scikit-learn
+- Jupyter Notebook
 
-##Prediction & Visualization Code
-Purpose
-Analyzes the processed data to predict the winner of the next Premier League season and creates visualizations to support the analysis.
+## Data Source
+All data is sourced from FBref: https://fbref.com/ (football statistics).
 
-##Key Steps
-Data Loading & Preparation:
+## Notes
+The model is illustrative and based on historical metrics and projected squad characteristics. Actual outcomes are influenced by many unpredictable factors.
 
-Loads the processed CSV data
-
-Filters teams with complete 2025 data
-
-Calculates year-over-year changes in squad characteristics
-
-##Prediction Model:
-
-Uses Linear Regression with multiple factors:
-
-Current Points (Pts)
-
-Goal Difference (GD)
-
-Expected Goals (xG)
-
-2025 Squad Age
-
-2025 Possession Percentage
-
-Adds randomness to simulate uncertainty in predictions
-
-##Visualization:
-
-Creates four comprehensive plots:
-
-Current vs Predicted Points comparison
-
-Key metrics for top teams (Goal Difference, Possession, Expected Goals)
-
-Squad age comparison between 2024 and 2025
-
-Predicted standings for next season
-
-##Results:
-
-Identifies Liverpool as the predicted winner for next season
-
-Provides detailed comparison of top contenders
-
-Outputs full predicted standings table
-
-##Key Features
-Uses machine learning (Linear Regression) for prediction
-
-Incorporates multiple performance metrics
-
-Provides visual evidence to support predictions
-
-Highlights Liverpool's strengths: dominant current performance, strong goal difference, and sustainable attacking metrics
-
-##How to Use
-Run the Jupyter Notebook to scrape and process the latest data
-
-Execute the prediction code to generate analysis and visualizations
-
-Review the visualizations to understand team performance and predictions
-
-##Dependencies
-pandas
-
-numpy
-
-matplotlib
-
-seaborn
-
-scikit-learn
-
-Jupyter Notebook
-
-##Data Sources
-All data is scraped from FBref.com, a comprehensive football statistics website.
-
-Note
-The prediction model is based on historical performance metrics and projected squad characteristics, but actual football results can be influenced by many unpredictable factors.
-Done by Nabeel Shehu Murtala
+— Nabeel Shehu Murtala
